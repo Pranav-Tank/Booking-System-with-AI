@@ -1,0 +1,22 @@
+# ── Dependencies ──────────────────────────────────────────
+node_modules/
+
+# ── Environment variables (NEVER commit secrets) ──────────
+.env
+.env.local
+.env.*.local
+
+# ── Logs ──────────────────────────────────────────────────
+logs/
+*.log
+
+# ── Prisma generated client (regenerated via prisma generate) ──
+# node_modules already covers this but be explicit:
+# prisma/generated/
+
+# ── OS / Editor ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F5F5;
+  --text: #242B3A;
+  --muted: #656B76;
+  --border: #EBECED;
+  --accent: #B56584;
+  --accent-dark: #a34b69;
+  --accent-soft: rgba(181, 101, 132, 0.12);
+  --shadow: 0px 4px 4px rgba(217, 217, 217, 0.25);
+  --font-body: "Archivo", sans-serif;
+  --font-display: "Archivo", sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #111827;
+  --surface-soft: #1f2937;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #334155;
+  --accent: #d48aa8;
+  --accent-dark: #be6d8f;
+  --accent-soft: rgba(212, 138, 168, 0.16);
+  --shadow: 0px 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: #FFFFFF;
+}
+
+[data-theme="dark"] body {
+  background: var(--bg);
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--surface) !important;
+}
+
+[data-theme="dark"] .text-black {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .border-\[\#EBECED\],
+[data-theme="dark"] .border-\[\#E8E8E8\] {
+  border-color: var(--border) !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.text-display {
+  font-family: var(--font-display);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background: var(--accent);
+}
+
+.bg-soft {
+  background: var(--surface-soft);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow);
+}
+
+.pill {
+  border-radius: 999px;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 14px 32px rgba(20, 20, 20, 0.08);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.btn-accent:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: #fff;
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+}
+
+/* Chat layout */
+.chat-layout {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.chat-messages {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}

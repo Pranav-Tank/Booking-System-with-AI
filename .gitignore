@@ -1,0 +1,55 @@
+# ── Dependencies ──────────────────────────────────────────
+node_modules/
+
+# ── Build outputs ─────────────────────────────────────────
+dist/
+dist-ssr/
+
+# ── Environment variables (NEVER commit secrets) ──────────
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# ── Logs ──────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ── Editor / OS ───────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Design assets (Figma exports – not needed in repo) ────
+design/
+"current screenshots"/
+
+# ── Large demo video (use a hosted link instead) ──────────
+public/Demo/DemoVideo.mp4
+
+# ── Unused public assets (replaced by inline SVGs) ────────
+public/Facebook.png
+public/Instagram.png
+public/Twitter.png
+public/WhatsApp.png
+public/Youtube.png
+public/Linkdin.png
+public/USD.png
+public/"App Store Link.png"
+public/"Google Play Link.png"
+public/Logo.jpg
+
+# ── Prisma generated client ───────────────────────────────
+backend/node_modules/

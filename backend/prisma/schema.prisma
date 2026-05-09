@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum BookingStatus {
+  Pending
+  Completed
+  Canceled
+}
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  name      String    @unique
+  slug      String    @unique
+  services  Service[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Service {
+  id            Int       @id @default(autoincrement())
+  name          String
+  description   String?
+  imageUrl      String?
+  price         Int
+  originalPrice Int?
+  rating        Float     @default(4.5)
+  reviewCount   Int       @default(0)
+  location      String?
+  distanceKm    Float?
+  isOpen        Boolean   @default(true)
+  categoryId    Int?
+  category      Category? @relation(fields: [categoryId], references: [id])
+  bookings      Booking[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@index([categoryId])
+  @@index([price])
+  @@index([rating])
+}
+
+model Booking {
+  id           String        @id @default(uuid())
+  customerName String
+  email        String?
+  phone        String?
+  date         DateTime
+  timeSlot     String
+  status       BookingStatus @default(Pending)
+  totalPrice   Int
+  notes        String?
+  serviceId    Int
+  service      Service       @relation(fields: [serviceId], references: [id])
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([status])
+  @@index([date])
+  @@index([serviceId])
+}
+
+model BlogPost {
+  id          Int      @id @default(autoincrement())
+  title       String
+  excerpt     String
+  imageUrl    String?
+  author      String
+  publishedAt DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([publishedAt])
+}
