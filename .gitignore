@@ -37,7 +37,7 @@ design/
 "current screenshots"/
 
 # ── Large demo video (use a hosted link instead) ──────────
-public/Demo/DemoVideo.mp4
+# public/Demo/DemoVideo.mp4
 
 # ── Unused public assets (replaced by inline SVGs) ────────
 public/Facebook.png
