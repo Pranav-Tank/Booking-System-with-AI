@@ -1,2 +1,3 @@
-// This model descriptor is unused – no module imports aiModel.
-// Safe to delete.
+export const aiModel = {
+  fields: ["message", "context", "history"],
+};
